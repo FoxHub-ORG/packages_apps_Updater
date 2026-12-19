@@ -1,0 +1,4 @@
+<resources>
+    <string name="fluid_wordmark" translatable="false">FluidOS</string>
+    <dimen name="fluid_content_inset">16dp</dimen>
+</resources>

@@ -260,24 +260,12 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
     }
 
     private void setupResourceLinks() {
-        View playGameLink = findViewById(R.id.play_game_link);
-        if (playGameLink != null) {
-            playGameLink.setOnClickListener(v -> {
-                try {
-                    Intent intent = new Intent(UpdatesActivity.this, GameActivity.class);
-                    startActivity(intent);
-                } catch (Exception e) {
-                    Toast.makeText(this, "Game not available", Toast.LENGTH_SHORT).show();
-                }
-            });
-        }
-
         View sourceChangelogLink = findViewById(R.id.source_changelog_link);
         if (sourceChangelogLink != null) {
             sourceChangelogLink.setOnClickListener(v -> {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://projectinfinity-x.com/changelog/"));
+                            Uri.parse("https://github.com/FoxHub-ORG/frameworks_base/commits/pipa-17/"));
                     startActivity(intent);
                 } catch (Exception e) {
                     Toast.makeText(this, "Unable to open link", Toast.LENGTH_SHORT).show();
@@ -290,7 +278,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
             reportIssueLink.setOnClickListener(v -> {
                 try {
                     Intent intent = new Intent(Intent.ACTION_VIEW,
-                            Uri.parse("https://projectinfinity-x.com/bug-report/"));
+                            Uri.parse("https://github.com/FoxHub-ORG/manifest/issues"));
                     startActivity(intent);
                 } catch (Exception e) {
                     Toast.makeText(this, "Unable to open link", Toast.LENGTH_SHORT).show();
@@ -306,7 +294,7 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
             String device = SystemProperties.get(Constants.PROP_DEVICE, "");
             StringBuilder versionBuilder = new StringBuilder();
             if (infinityVersion != null && !infinityVersion.isEmpty()) {
-                versionBuilder.append("Infinity-X v").append(infinityVersion)
+                versionBuilder.append("v").append(infinityVersion)
                         .append("  •  ").append(getString(R.string.header_android_version,
                                 Build.VERSION.RELEASE));
             } else {
@@ -317,6 +305,16 @@ public class UpdatesActivity extends UpdatesListActivity implements UpdateImport
                 versionBuilder.append("  •  ").append(device);
             }
             headerBuildVersion.setText(versionBuilder.toString());
+        }
+
+        TextView maintainer = findViewById(R.id.maintainer_name);
+        if (maintainer != null) {
+            String name = SystemProperties.get("ro.infinity.maintainer", "");
+            if (name.isEmpty() || "UNKNOWN".equalsIgnoreCase(name)) {
+                name = "pipa".equals(SystemProperties.get(Constants.PROP_DEVICE)) ? "MufasaXz" : "";
+            }
+            maintainer.setText(getString(R.string.maintainer_name, name));
+            maintainer.setVisibility(name.isEmpty() ? View.GONE : View.VISIBLE);
         }
 
         TextView headerLastCheck = findViewById(R.id.header_last_check);
